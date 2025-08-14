@@ -21,8 +21,9 @@ async findAll(): Promise<User[]> {
     async getAllUsers():Promise<User[]>{
         return await UserModel.find({role:"user"}).lean()
     }
-    async searchUser(Query: string): Promise<User[]> {
-        const regex=new RegExp(Query,"i")
-        return await UserModel.find({name:{$regex:regex}}).select("name email").limit(10).exec()
-    }
+   async searchUser(Query: string): Promise<User[]> {
+    const regex = new RegExp(`^${Query}`, "i");
+    return await UserModel.find({ name: { $regex: regex } }).select("name").limit(10).exec();
+}
+
 }
